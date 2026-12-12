@@ -1,0 +1,77 @@
+{
+  "name": "smart-html-css-intellisense",
+  "displayName": "Smart HTML & CSS IntelliSense",
+  "description": "Context-aware HTML tags, attributes, attribute values, and CSS IntelliSense without AI or network access.",
+  "version": "1.2.0",
+  "publisher": "local-dev-tools",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "html",
+    "css",
+    "intellisense",
+    "autocomplete",
+    "completion",
+    "javascript"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:html",
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:less"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "smartHtmlCss.toggle",
+        "title": "Smart HTML & CSS IntelliSense: Toggle"
+      }
+    ],
+    "configuration": {
+      "title": "Smart HTML & CSS IntelliSense",
+      "properties": {
+        "smartHtmlCss.html.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable context-aware HTML tag, attribute, and value suggestions."
+        },
+        "smartHtmlCss.css.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable context-aware CSS property, value, and pseudo-selector suggestions."
+        },
+        "smartHtmlCss.html.showGlobalAttributes": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include common global HTML attributes such as id, class, lang, and hidden."
+        },
+        "smartHtmlCss.html.showElementSpecificAttributes": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include attributes relevant to the current HTML element and input type."
+        },
+        "smartHtmlCss.html.showAttributeDocumentation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show descriptions, accepted values, and examples for HTML attributes."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "node --check src/extension.js && node --check src/providers/htmlCompletionProvider.js && node --check src/providers/cssCompletionProvider.js && node --check src/data/html.js && node --check src/data/css.js && node --check src/utils/completionItem.js",
+    "test": "node --test",
+    "vscode:prepublish": "npm run check",
+    "package": "vsce package --out bin/smart-html-css-intellisense-1.2.0.vsix"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.2"
+  }
+}

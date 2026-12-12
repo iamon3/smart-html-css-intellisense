@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Language="en-US" Id="smart-html-css-intellisense" Version="1.2.0" Publisher="local-dev-tools" />
+    <DisplayName>Smart HTML &amp; CSS IntelliSense</DisplayName>
+    <Description xml:space="preserve">Context-aware HTML tags, attributes, attribute values, and CSS IntelliSense without AI or network access.</Description>
+    <Tags>html,css,intellisense,autocomplete,javascript</Tags>
+    <Categories>Programming Languages;Other</Categories>
+    <GalleryFlags>Public</GalleryFlags>
+    <Properties>
+      <Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.85.0" />
+      <Property Id="Microsoft.VisualStudio.Code.ExtensionDependencies" Value="" />
+      <Property Id="Microsoft.VisualStudio.Code.ExtensionPack" Value="" />
+    </Properties>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Code" />
+  </Installation>
+  <Dependencies />
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true" />
+    <Asset Type="Microsoft.VisualStudio.Code.VSIXPackage" Path="extension.vsixmanifest" Addressable="true" />
+  </Assets>
+</PackageManifest>

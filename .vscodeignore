@@ -1,0 +1,11 @@
+**/.git/**
+**/.github/**
+**/tests/**
+**/docs/**
+**/bin/**
+**/.vscode/**
+**/*.map
+.gitignore
+.vscodeignore
+CONTRIBUTING.md
+CHANGELOG.md
